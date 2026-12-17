@@ -6,25 +6,25 @@ export type Allergen = 'Dairy' | 'Gluten' | 'Nuts' | 'Soy' | 'Eggs'
 
 export interface FoodBatch {
   id: string
-  restaurantName: string
-  foodItems: string
-  servings: number
-  pickupAddress: string
-  createdAt: number
-  expiresAt: number
+  donorId: string
+  donorName: string
+  items: string
+  servingsCount: number
+  address: string
   allergens: Allergen[]
-  status: 'AVAILABLE' | 'CLAIMED' | 'COMPLETED'
+  expiresAt: string
+  status: BatchStatus
+  claimedByShelterId?: string | null
   pickupPin: string
-  claimedBy?: string
-  claimedAt?: number
-  completedAt?: number
+  createdAt?: string
+  updatedAt?: string
 }
 
 export interface CreateBatchInput {
-  restaurantName: string
-  foodItems: string
-  servings: number
-  pickupAddress: string
+  donorName: string
+  items: string
+  servingsCount: number
+  address: string
   expiryHours: number
   allergens: Allergen[]
 }

@@ -8,6 +8,10 @@ interface MainLayoutProps {
   role: UserRole
   onRoleChange: (role: UserRole) => void
   onResetDemo: () => void
+  isCloudMode: boolean
+  userEmail?: string | null
+  onOpenAuthModal: () => void
+  onSignOut: () => void
   stats: ImpactStats
   children: ReactNode
 }
@@ -16,6 +20,10 @@ export function MainLayout({
   role,
   onRoleChange,
   onResetDemo,
+  isCloudMode,
+  userEmail,
+  onOpenAuthModal,
+  onSignOut,
   stats,
   children,
 }: MainLayoutProps) {
@@ -25,6 +33,10 @@ export function MainLayout({
         role={role}
         onRoleChange={onRoleChange}
         onResetDemo={onResetDemo}
+        isCloudMode={isCloudMode}
+        userEmail={userEmail}
+        onOpenAuthModal={onOpenAuthModal}
+        onSignOut={onSignOut}
       />
       <ImpactBar stats={stats} />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">

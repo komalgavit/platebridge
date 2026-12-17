@@ -5,9 +5,21 @@ interface HeaderProps {
   role: UserRole
   onRoleChange: (role: UserRole) => void
   onResetDemo: () => void
+  isCloudMode: boolean
+  userEmail?: string | null
+  onOpenAuthModal: () => void
+  onSignOut: () => void
 }
 
-export function Header({ role, onRoleChange, onResetDemo }: HeaderProps) {
+export function Header({
+  role,
+  onRoleChange,
+  onResetDemo,
+  isCloudMode,
+  userEmail,
+  onOpenAuthModal,
+  onSignOut,
+}: HeaderProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-stone-200/90 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
@@ -20,8 +32,14 @@ export function Header({ role, onRoleChange, onResetDemo }: HeaderProps) {
               <span className="text-lg font-bold tracking-tight text-stone-900">
                 PlateBridge
               </span>
-              <span className="hidden rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900 sm:inline-block">
-                Winter Rescue
+              <span
+                className={`hidden rounded-full px-2 py-0.5 text-[11px] font-semibold sm:inline-block ${
+                  isCloudMode
+                    ? 'bg-emerald-100 text-emerald-900'
+                    : 'bg-amber-100 text-amber-900'
+                }`}
+              >
+                {isCloudMode ? 'AWS Live' : 'Demo Mode'}
               </span>
             </div>
             <p className="text-xs text-stone-500">
@@ -30,7 +48,7 @@ export function Header({ role, onRoleChange, onResetDemo }: HeaderProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <div
             role="group"
             aria-label="Switch user role"
@@ -66,10 +84,37 @@ export function Header({ role, onRoleChange, onResetDemo }: HeaderProps) {
             variant="ghost"
             onClick={onResetDemo}
             className="px-3 py-1.5 text-xs"
-            title="Restore initial winter demo batches"
+            title={
+              isCloudMode
+                ? 'Refresh batches from DynamoDB'
+                : 'Restore initial winter demo batches'
+            }
           >
-            Reset Demo
+            {isCloudMode ? 'Refresh' : 'Reset Demo'}
           </Button>
+
+          {userEmail ? (
+            <div className="flex items-center gap-2">
+              <span className="hidden rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-medium text-stone-700 md:inline-block">
+                {userEmail}
+              </span>
+              <Button
+                variant="secondary"
+                onClick={onSignOut}
+                className="px-3 py-1.5 text-xs"
+              >
+                Sign Out
+              </Button>
+            </div>
+          ) : (
+            <Button
+              variant="secondary"
+              onClick={onOpenAuthModal}
+              className="px-3 py-1.5 text-xs"
+            >
+              Sign In
+            </Button>
+          )}
         </div>
       </div>
     </header>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { BatchMutationResult } from '@/hooks/useBatches'
 import type { BatchStatus, CreateBatchInput, FoodBatch } from '@/types/donation'
 import { getEffectiveStatus } from '@/utils/batchHelpers'
 import { DonorBatchCard } from './DonorBatchCard'
@@ -7,7 +8,7 @@ import { PostBatchForm } from './PostBatchForm'
 interface DonorViewProps {
   batches: FoodBatch[]
   now: number
-  onCreateBatch: (input: CreateBatchInput) => FoodBatch
+  onCreateBatch: (input: CreateBatchInput) => Promise<BatchMutationResult>
 }
 
 type StatusFilter = 'ALL' | BatchStatus
@@ -23,7 +24,12 @@ const FILTERS: { id: StatusFilter; label: string }[] = [
 export function DonorView({ batches, now, onCreateBatch }: DonorViewProps) {
   const [filter, setFilter] = useState<StatusFilter>('ALL')
 
-  const sortedBatches = [...batches].sort((a, b) => b.createdAt - a.createdAt)
+  const sortedBatches = [...batches].sort((a, b) => {
+    const aTime = a.createdAt ? Date.parse(a.createdAt) : 0
+    const bTime = b.createdAt ? Date.parse(b.createdAt) : 0
+    return bTime - aTime
+  })
+
   const filteredBatches =
     filter === 'ALL'
       ? sortedBatches

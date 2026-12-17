@@ -27,10 +27,10 @@ export function DonorBatchCard({ batch, now }: DonorBatchCardProps) {
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <p className="text-xs font-semibold tracking-wide text-amber-800 uppercase">
-              {batch.restaurantName}
+              {batch.donorName}
             </p>
             <h3 className="mt-0.5 text-base font-bold text-stone-900">
-              {batch.foodItems}
+              {batch.items}
             </h3>
           </div>
 
@@ -44,7 +44,7 @@ export function DonorBatchCard({ batch, now }: DonorBatchCardProps) {
           <div>
             <dt className="text-stone-500">Servings</dt>
             <dd className="mt-0.5 text-sm font-bold text-stone-900">
-              {batch.servings} meals
+              {batch.servingsCount} meals
             </dd>
           </div>
           <div>
@@ -64,14 +64,14 @@ export function DonorBatchCard({ batch, now }: DonorBatchCardProps) {
           <div className="col-span-2">
             <dt className="text-stone-500">Pickup Address</dt>
             <dd className="mt-0.5 font-medium text-stone-800">
-              {batch.pickupAddress}
+              {batch.address}
             </dd>
           </div>
-          {batch.claimedBy && (
+          {batch.claimedByShelterId && (
             <div className="col-span-2">
               <dt className="text-stone-500">Claimed By</dt>
               <dd className="mt-0.5 font-semibold text-sky-900">
-                {batch.claimedBy}
+                {batch.claimedByShelterId}
               </dd>
             </div>
           )}

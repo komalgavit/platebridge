@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/Button'
 import { ALLERGEN_OPTIONS } from '@/data/seedBatches'
+import type { BatchMutationResult } from '@/hooks/useBatches'
 import type { Allergen, CreateBatchInput, FoodBatch } from '@/types/donation'
 
 interface PostBatchFormProps {
-  onCreateBatch: (input: CreateBatchInput) => FoodBatch
+  onCreateBatch: (input: CreateBatchInput) => Promise<BatchMutationResult>
 }
 
 const EXPIRY_PRESETS = [
@@ -15,12 +16,13 @@ const EXPIRY_PRESETS = [
 ]
 
 export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
-  const [restaurantName, setRestaurantName] = useState('')
-  const [foodItems, setFoodItems] = useState('')
-  const [servings, setServings] = useState('25')
-  const [pickupAddress, setPickupAddress] = useState('')
+  const [donorName, setDonorName] = useState('')
+  const [items, setItems] = useState('')
+  const [servingsCount, setServingsCount] = useState('25')
+  const [address, setAddress] = useState('')
   const [expiryHours, setExpiryHours] = useState('2')
   const [allergens, setAllergens] = useState<Allergen[]>([])
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [lastPosted, setLastPosted] = useState<FoodBatch | null>(null)
 
@@ -32,13 +34,13 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
     )
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    const parsedServings = Number(servings)
+    const parsedServings = Number(servingsCount)
     const parsedExpiry = Number(expiryHours)
 
-    if (!restaurantName.trim() || !foodItems.trim() || !pickupAddress.trim()) {
+    if (!donorName.trim() || !items.trim() || !address.trim()) {
       setError('Please fill in restaurant name, food items, and pickup address.')
       return
     }
@@ -51,23 +53,33 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
       return
     }
 
-    const created = onCreateBatch({
-      restaurantName,
-      foodItems,
-      servings: Math.round(parsedServings),
-      pickupAddress,
-      expiryHours: parsedExpiry,
-      allergens,
-    })
-
+    setIsSubmitting(true)
     setError(null)
-    setLastPosted(created)
-    setRestaurantName('')
-    setFoodItems('')
-    setServings('25')
-    setPickupAddress('')
-    setExpiryHours('2')
-    setAllergens([])
+    try {
+      const result = await onCreateBatch({
+        donorName,
+        items,
+        servingsCount: Math.round(parsedServings),
+        address,
+        expiryHours: parsedExpiry,
+        allergens,
+      })
+
+      if (!result.ok || !result.batch) {
+        setError(result.error ?? 'Could not post batch.')
+        return
+      }
+
+      setLastPosted(result.batch)
+      setDonorName('')
+      setItems('')
+      setServingsCount('25')
+      setAddress('')
+      setExpiryHours('2')
+      setAllergens([])
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -93,8 +105,8 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
           className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
         >
           <span>
-            Posted <strong>{lastPosted.foodItems}</strong> ({lastPosted.servings}{' '}
-            servings) from <strong>{lastPosted.restaurantName}</strong>.
+            Posted <strong>{lastPosted.items}</strong> ({lastPosted.servingsCount}{' '}
+            servings) from <strong>{lastPosted.donorName}</strong>.
           </span>
           <span className="rounded-lg bg-white px-3 py-1 font-mono text-sm font-bold text-emerald-900 ring-1 ring-emerald-200">
             Pickup PIN: {lastPosted.pickupPin}
@@ -115,16 +127,16 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label
-              htmlFor="restaurantName"
+              htmlFor="donorName"
               className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase"
             >
               Restaurant Name
             </label>
             <input
-              id="restaurantName"
+              id="donorName"
               type="text"
-              value={restaurantName}
-              onChange={(e) => setRestaurantName(e.target.value)}
+              value={donorName}
+              onChange={(e) => setDonorName(e.target.value)}
               placeholder="e.g., McDonald's — 5th Ave"
               className="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
             />
@@ -132,16 +144,16 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
 
           <div>
             <label
-              htmlFor="pickupAddress"
+              htmlFor="address"
               className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase"
             >
               Pickup Address
             </label>
             <input
-              id="pickupAddress"
+              id="address"
               type="text"
-              value={pickupAddress}
-              onChange={(e) => setPickupAddress(e.target.value)}
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
               placeholder="e.g., 420 Main St (Rear Service Door)"
               className="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
             />
@@ -151,16 +163,16 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="sm:col-span-2">
             <label
-              htmlFor="foodItems"
+              htmlFor="items"
               className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase"
             >
               Food Items
             </label>
             <input
-              id="foodItems"
+              id="items"
               type="text"
-              value={foodItems}
-              onChange={(e) => setFoodItems(e.target.value)}
+              value={items}
+              onChange={(e) => setItems(e.target.value)}
               placeholder="e.g., Warm Breakfast Sandwiches, Muffins & Coffee Carafes"
               className="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
             />
@@ -168,18 +180,18 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
 
           <div>
             <label
-              htmlFor="servings"
+              htmlFor="servingsCount"
               className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase"
             >
               Servings Count
             </label>
             <input
-              id="servings"
+              id="servingsCount"
               type="number"
               min={1}
               max={1000}
-              value={servings}
-              onChange={(e) => setServings(e.target.value)}
+              value={servingsCount}
+              onChange={(e) => setServingsCount(e.target.value)}
               className="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
             />
           </div>
@@ -254,7 +266,9 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
         </div>
 
         <div className="flex justify-end border-t border-stone-100 pt-4">
-          <Button type="submit">Post Surplus Batch</Button>
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Posting Batch...' : 'Post Surplus Batch'}
+          </Button>
         </div>
       </form>
     </section>

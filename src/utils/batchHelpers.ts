@@ -3,18 +3,23 @@ import type { BatchStatus, FoodBatch, ImpactStats } from '@/types/donation'
 const URGENCY_THRESHOLD_MS = 45 * 60 * 1000
 const CO2_KG_PER_MEAL = 1.5
 
+export function getExpiresAtMs(expiresAt: string): number {
+  const parsed = Date.parse(expiresAt)
+  return Number.isNaN(parsed) ? 0 : parsed
+}
+
 export function getEffectiveStatus(batch: FoodBatch, now: number): BatchStatus {
   if (batch.status === 'COMPLETED') {
     return 'COMPLETED'
   }
-  if (batch.expiresAt <= now) {
+  if (batch.status === 'EXPIRED' || getExpiresAtMs(batch.expiresAt) <= now) {
     return 'EXPIRED'
   }
   return batch.status
 }
 
-export function getRemainingMs(expiresAt: number, now: number): number {
-  return Math.max(0, expiresAt - now)
+export function getRemainingMs(expiresAt: string, now: number): number {
+  return Math.max(0, getExpiresAtMs(expiresAt) - now)
 }
 
 export function isExpiringSoon(batch: FoodBatch, now: number): boolean {
@@ -60,7 +65,7 @@ export function calculateImpactStats(
   for (const batch of batches) {
     const status = getEffectiveStatus(batch, now)
     if (status === 'COMPLETED') {
-      totalMealsSaved += batch.servings
+      totalMealsSaved += batch.servingsCount
     } else if (status === 'AVAILABLE') {
       availableCount += 1
     } else if (status === 'CLAIMED') {

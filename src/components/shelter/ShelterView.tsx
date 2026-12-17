@@ -1,15 +1,21 @@
 import { useState } from 'react'
 import { DEFAULT_SHELTER_NAME } from '@/data/seedBatches'
-import type { ConfirmPickupResult } from '@/hooks/useBatches'
+import type { BatchMutationResult } from '@/hooks/useBatches'
 import type { FoodBatch } from '@/types/donation'
-import { getEffectiveStatus } from '@/utils/batchHelpers'
+import { getEffectiveStatus, getExpiresAtMs } from '@/utils/batchHelpers'
 import { ShelterBatchCard } from './ShelterBatchCard'
 
 interface ShelterViewProps {
   batches: FoodBatch[]
   now: number
-  onClaimBatch: (batchId: string, shelterName: string) => void
-  onConfirmPickup: (batchId: string, pin: string) => ConfirmPickupResult
+  onClaimBatch: (
+    batchId: string,
+    shelterName: string,
+  ) => Promise<BatchMutationResult>
+  onConfirmPickup: (
+    batchId: string,
+    pin: string,
+  ) => Promise<BatchMutationResult>
 }
 
 export function ShelterView({
@@ -22,15 +28,19 @@ export function ShelterView({
 
   const availableBatches = batches
     .filter((batch) => getEffectiveStatus(batch, now) === 'AVAILABLE')
-    .sort((a, b) => a.expiresAt - b.expiresAt)
+    .sort((a, b) => getExpiresAtMs(a.expiresAt) - getExpiresAtMs(b.expiresAt))
 
   const claimedBatches = batches
     .filter((batch) => getEffectiveStatus(batch, now) === 'CLAIMED')
-    .sort((a, b) => a.expiresAt - b.expiresAt)
+    .sort((a, b) => getExpiresAtMs(a.expiresAt) - getExpiresAtMs(b.expiresAt))
 
   const completedBatches = batches
     .filter((batch) => getEffectiveStatus(batch, now) === 'COMPLETED')
-    .sort((a, b) => (b.completedAt ?? b.createdAt) - (a.completedAt ?? a.createdAt))
+    .sort((a, b) => {
+      const aTime = a.updatedAt ? Date.parse(a.updatedAt) : 0
+      const bTime = b.updatedAt ? Date.parse(b.updatedAt) : 0
+      return bTime - aTime
+    })
 
   return (
     <div className="space-y-8">
@@ -67,7 +77,10 @@ export function ShelterView({
       </section>
 
       {claimedBatches.length > 0 && (
-        <section aria-label="Claimed batches awaiting pickup" className="space-y-3">
+        <section
+          aria-label="Claimed batches awaiting pickup"
+          className="space-y-3"
+        >
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-stone-900">
               Your Claimed Pickups ({claimedBatches.length})
@@ -90,7 +103,10 @@ export function ShelterView({
         </section>
       )}
 
-      <section aria-label="Available surplus food batches" className="space-y-3">
+      <section
+        aria-label="Available surplus food batches"
+        className="space-y-3"
+      >
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-stone-900">
             Available Surplus ({availableBatches.length})

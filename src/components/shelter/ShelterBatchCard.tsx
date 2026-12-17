@@ -5,7 +5,7 @@ import {
   UrgencyBadge,
 } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import type { ConfirmPickupResult } from '@/hooks/useBatches'
+import type { BatchMutationResult } from '@/hooks/useBatches'
 import type { FoodBatch } from '@/types/donation'
 import {
   formatCountdown,
@@ -17,8 +17,8 @@ import {
 interface ShelterBatchCardProps {
   batch: FoodBatch
   now: number
-  onClaimBatch: (batchId: string) => void
-  onConfirmPickup: (batchId: string, pin: string) => ConfirmPickupResult
+  onClaimBatch: (batchId: string) => Promise<BatchMutationResult>
+  onConfirmPickup: (batchId: string, pin: string) => Promise<BatchMutationResult>
 }
 
 export function ShelterBatchCard({
@@ -28,25 +28,44 @@ export function ShelterBatchCard({
   onConfirmPickup,
 }: ShelterBatchCardProps) {
   const [pinInput, setPinInput] = useState('')
-  const [pinError, setPinError] = useState<string | null>(null)
+  const [actionError, setActionError] = useState<string | null>(null)
+  const [isBusy, setIsBusy] = useState(false)
 
   const status = getEffectiveStatus(batch, now)
   const remainingMs = getRemainingMs(batch.expiresAt, now)
   const urgent = isExpiringSoon(batch, now)
 
-  function handlePinSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleClaim() {
+    setIsBusy(true)
+    setActionError(null)
+    try {
+      const result = await onClaimBatch(batch.id)
+      if (!result.ok) {
+        setActionError(result.error ?? 'Unable to claim batch.')
+      }
+    } finally {
+      setIsBusy(false)
+    }
+  }
+
+  async function handlePinSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!/^\d{4}$/.test(pinInput.trim())) {
-      setPinError('Enter the 4-digit PIN provided by the restaurant.')
+      setActionError('Enter the 4-digit PIN provided by the restaurant.')
       return
     }
-    const result = onConfirmPickup(batch.id, pinInput)
-    if (!result.ok) {
-      setPinError(result.error ?? 'Could not confirm pickup.')
-      return
+    setIsBusy(true)
+    setActionError(null)
+    try {
+      const result = await onConfirmPickup(batch.id, pinInput)
+      if (!result.ok) {
+        setActionError(result.error ?? 'Could not confirm pickup.')
+        return
+      }
+      setPinInput('')
+    } finally {
+      setIsBusy(false)
     }
-    setPinError(null)
-    setPinInput('')
   }
 
   return (
@@ -63,10 +82,10 @@ export function ShelterBatchCard({
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <p className="text-xs font-semibold tracking-wide text-amber-800 uppercase">
-              {batch.restaurantName}
+              {batch.donorName}
             </p>
             <h3 className="mt-0.5 text-base font-bold text-stone-900">
-              {batch.foodItems}
+              {batch.items}
             </h3>
           </div>
 
@@ -80,7 +99,7 @@ export function ShelterBatchCard({
           <div>
             <dt className="text-stone-500">Servings</dt>
             <dd className="mt-0.5 text-sm font-bold text-stone-900">
-              {batch.servings} meals
+              {batch.servingsCount} meals
             </dd>
           </div>
           <div>
@@ -106,7 +125,7 @@ export function ShelterBatchCard({
               </dd>
             ) : (
               <dd className="mt-0.5 font-semibold text-stone-900">
-                {batch.pickupAddress}
+                {batch.address}
               </dd>
             )}
           </div>
@@ -125,13 +144,21 @@ export function ShelterBatchCard({
       </div>
 
       {status === 'AVAILABLE' && (
-        <div className="mt-4 border-t border-stone-100 pt-3">
+        <div className="mt-4 space-y-2 border-t border-stone-100 pt-3">
           <Button
-            onClick={() => onClaimBatch(batch.id)}
+            onClick={() => void handleClaim()}
+            disabled={isBusy}
             className="w-full"
           >
-            Claim Batch ({batch.servings} servings)
+            {isBusy
+              ? 'Claiming...'
+              : `Claim Batch (${batch.servingsCount} servings)`}
           </Button>
+          {actionError && (
+            <p role="alert" className="text-xs font-medium text-rose-700">
+              {actionError}
+            </p>
+          )}
         </div>
       )}
 
@@ -148,7 +175,7 @@ export function ShelterBatchCard({
               Confirm Pickup with 4-Digit PIN
             </label>
             <span className="text-stone-500">
-              Locked to {batch.claimedBy}
+              Locked to {batch.claimedByShelterId}
             </span>
           </div>
 
@@ -161,19 +188,19 @@ export function ShelterBatchCard({
               value={pinInput}
               onChange={(e) => {
                 setPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))
-                if (pinError) setPinError(null)
+                if (actionError) setActionError(null)
               }}
               placeholder="4-digit PIN"
               className="w-32 flex-1 rounded-xl border border-stone-300 bg-stone-50/70 px-3 py-2 font-mono text-sm tracking-widest text-stone-900 placeholder:font-sans placeholder:tracking-normal placeholder:text-stone-400 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
             />
-            <Button type="submit" variant="success">
-              Confirm Pickup
+            <Button type="submit" variant="success" disabled={isBusy}>
+              {isBusy ? 'Confirming...' : 'Confirm Pickup'}
             </Button>
           </div>
 
-          {pinError && (
+          {actionError && (
             <p role="alert" className="text-xs font-medium text-rose-700">
-              {pinError}
+              {actionError}
             </p>
           )}
         </form>
