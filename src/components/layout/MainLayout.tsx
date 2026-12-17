@@ -1,16 +1,33 @@
 import type { ReactNode } from 'react'
+import type { ImpactStats, UserRole } from '@/types/donation'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { ImpactBar } from './ImpactBar'
 
 interface MainLayoutProps {
+  role: UserRole
+  onRoleChange: (role: UserRole) => void
+  onResetDemo: () => void
+  stats: ImpactStats
   children: ReactNode
 }
 
-export function MainLayout({ children }: MainLayoutProps) {
+export function MainLayout({
+  role,
+  onRoleChange,
+  onResetDemo,
+  stats,
+  children,
+}: MainLayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
-      <Header />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
+    <div className="flex min-h-screen flex-col">
+      <Header
+        role={role}
+        onRoleChange={onRoleChange}
+        onResetDemo={onResetDemo}
+      />
+      <ImpactBar stats={stats} />
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
         {children}
       </main>
       <Footer />
