@@ -44,15 +44,15 @@ export function ShelterView({
 
   return (
     <div className="space-y-8">
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:px-6">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-teal-200 bg-teal-50/70 p-5 shadow-sm sm:px-6">
         <div>
-          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700">
+          <span className="inline-flex items-center rounded-full border border-teal-200 bg-white/80 px-3 py-0.5 text-xs font-semibold text-teal-800">
             Shelter Dispatch Board
           </span>
           <h1 className="mt-1.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
             Rescue Available Winter Meals
           </h1>
-          <p className="mt-0.5 text-sm text-slate-600">
+          <p className="mt-0.5 text-sm text-slate-700">
             Available batches are ordered by shortest remaining safe-to-eat
             window first.
           </p>
@@ -61,7 +61,7 @@ export function ShelterView({
         <div className="w-full sm:w-72">
           <label
             htmlFor="shelterName"
-            className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase"
+            className="mb-1 block text-xs font-semibold tracking-wide text-teal-900 uppercase"
           >
             Receiving Shelter
           </label>
@@ -71,7 +71,7 @@ export function ShelterView({
             value={shelterName}
             onChange={(e) => setShelterName(e.target.value)}
             placeholder="Your shelter name"
-            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            className="w-full rounded-lg border border-teal-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
           />
         </div>
       </section>
@@ -117,7 +117,7 @@ export function ShelterView({
         </div>
 
         {availableBatches.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 shadow-sm">
+          <div className="rounded-xl border border-dashed border-indigo-200 bg-indigo-50/50 p-8 text-center text-sm text-slate-700 shadow-sm">
             No unclaimed batches available right now. Switch to{' '}
             <strong>Restaurant Donor</strong> to post a new batch.
           </div>

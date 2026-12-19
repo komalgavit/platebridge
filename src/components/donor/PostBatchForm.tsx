@@ -93,17 +93,17 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 border-t-4 border-t-emerald-600 bg-white p-6 shadow-sm sm:p-7">
+    <section className="rounded-xl border border-emerald-200 border-t-4 border-t-emerald-500 bg-emerald-50/30 p-6 shadow-sm sm:p-7">
       <div className="mb-5 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-100/80 px-3 py-0.5 text-xs font-semibold text-emerald-800">
               Quick-Post Surplus Batch
             </span>
             <button
               type="button"
               onClick={fillSampleBatch}
-              className="cursor-pointer rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600 transition-colors hover:border-emerald-300 hover:bg-emerald-50/70 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+              className="cursor-pointer rounded-full border border-emerald-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
             >
               Fill Sample Batch
             </button>
@@ -245,8 +245,8 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
                       onClick={() => setExpiryHours(String(preset.hours))}
                       className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                         isActive
-                          ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                          : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                          ? 'border-emerald-500 bg-emerald-100 text-emerald-800'
+                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                       }`}
                     >
                       {preset.label}
@@ -272,8 +272,8 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
                     onClick={() => toggleAllergen(allergen)}
                     className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                       selected
-                        ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                        ? 'border-emerald-500 bg-emerald-100 text-emerald-800'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     {selected ? `✓ ${allergen}` : allergen}
@@ -284,7 +284,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
           </div>
         </div>
 
-        <div className="flex justify-end border-t border-slate-100 pt-4">
+        <div className="flex justify-end border-t border-emerald-200/70 pt-4">
           <Button type="submit" disabled={isSubmitting}>
             <svg
               className="h-4 w-4"

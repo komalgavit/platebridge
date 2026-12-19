@@ -27,28 +27,35 @@ export function DonorBatchCard({ batch, now }: DonorBatchCardProps) {
   const urgent = isExpiringSoon(batch, now)
   const critical = urgent && remainingMs <= CRITICAL_MS
 
+  const cardSurfaceClass =
+    status === 'COMPLETED'
+      ? 'border-slate-200 bg-slate-100/80 hover:border-slate-300'
+      : urgent || status === 'EXPIRED'
+        ? 'border-rose-200 bg-rose-50/60 hover:border-rose-300'
+        : 'border-emerald-200 bg-emerald-50/40 hover:border-emerald-300'
+
   const timerColorClass =
     status === 'COMPLETED'
-      ? 'text-slate-600'
+      ? 'text-slate-700'
       : status === 'EXPIRED'
-        ? 'text-red-600'
+        ? 'text-rose-700'
         : critical
-          ? 'text-red-600'
+          ? 'text-rose-700'
           : urgent
-            ? 'text-amber-600'
-            : 'text-emerald-700'
+            ? 'text-amber-700'
+            : 'text-emerald-800'
 
   const timerPanelClass =
     status === 'COMPLETED'
-      ? 'border-slate-200 bg-slate-50'
-      : status === 'EXPIRED' || critical
-        ? 'border-red-200 bg-red-50/60'
-        : urgent
-          ? 'border-amber-200 bg-amber-50/60'
-          : 'border-emerald-200 bg-emerald-50/50'
+      ? 'border-slate-200 bg-white/75'
+      : status === 'EXPIRED' || urgent
+        ? 'border-rose-200 bg-white/80'
+        : 'border-emerald-200 bg-white/80'
 
   return (
-    <article className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-150 hover:border-slate-300 hover:shadow-md">
+    <article
+      className={`flex flex-col justify-between gap-4 rounded-xl border p-5 shadow-sm transition-all duration-150 hover:shadow-md ${cardSurfaceClass}`}
+    >
       <div className="space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -81,17 +88,17 @@ export function DonorBatchCard({ batch, now }: DonorBatchCardProps) {
           </span>
         </div>
 
-        <dl className="space-y-2 rounded-lg border border-slate-100 bg-slate-50/80 p-3 text-xs">
+        <dl className="space-y-2 rounded-lg border border-slate-200/70 bg-white/75 p-3 text-xs">
           <div>
             <dt className="font-medium text-slate-500">Pickup Address</dt>
-            <dd className="mt-0.5 font-medium text-slate-800">
+            <dd className="mt-0.5 font-medium text-slate-900">
               {batch.address}
             </dd>
           </div>
           {batch.claimedByShelterId && (
             <div>
               <dt className="font-medium text-slate-500">Claimed By Shelter</dt>
-              <dd className="mt-0.5 font-semibold text-sky-700">
+              <dd className="mt-0.5 font-semibold text-sky-800">
                 {batch.claimedByShelterId}
               </dd>
             </div>
@@ -99,13 +106,13 @@ export function DonorBatchCard({ batch, now }: DonorBatchCardProps) {
         </dl>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-medium text-slate-500">Allergens:</span>
+          <span className="text-xs font-medium text-slate-600">Allergens:</span>
           {batch.allergens.length > 0 ? (
             batch.allergens.map((allergen) => (
               <AllergenBadge key={allergen} allergen={allergen} />
             ))
           ) : (
-            <span className="text-xs text-slate-400">None listed</span>
+            <span className="text-xs text-slate-500">None listed</span>
           )}
         </div>
       </div>
