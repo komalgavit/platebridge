@@ -36,22 +36,28 @@ export function DonorView({ batches, now, onCreateBatch }: DonorViewProps) {
       : sortedBatches.filter((batch) => getEffectiveStatus(batch, now) === filter)
 
   return (
-    <div className="space-y-8">
-      <PostBatchForm onCreateBatch={onCreateBatch} />
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+      <div className="lg:sticky lg:top-20 lg:col-span-7">
+        <PostBatchForm onCreateBatch={onCreateBatch} />
+      </div>
 
-      <section aria-label="Posted donation batches" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-bold tracking-tight text-slate-900">
-              Posted Batches
-            </h2>
-            <p className="text-sm text-slate-600">
-              Share the 4-digit verification PIN with the shelter driver at
-              pickup.
-            </p>
+      <section
+        aria-label="Posted donation batches"
+        className="space-y-4 lg:col-span-5"
+      >
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold tracking-tight text-slate-900">
+                Posted Batches ({filteredBatches.length})
+              </h2>
+              <p className="text-xs text-slate-500">
+                Live countdowns &amp; 4-digit Pickup PIN Tickets
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-1.5">
             {FILTERS.map((item) => {
               const active = filter === item.id
               return (
@@ -59,10 +65,10 @@ export function DonorView({ batches, now, onCreateBatch }: DonorViewProps) {
                   key={item.id}
                   type="button"
                   onClick={() => setFilter(item.id)}
-                  className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${
                     active
                       ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                   }`}
                 >
                   {item.label}
@@ -77,7 +83,7 @@ export function DonorView({ batches, now, onCreateBatch }: DonorViewProps) {
             No batches match the selected status filter.
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="space-y-4 lg:max-h-[calc(100vh-15rem)] lg:overflow-y-auto lg:pr-1">
             {filteredBatches.map((batch) => (
               <DonorBatchCard key={batch.id} batch={batch} now={now} />
             ))}

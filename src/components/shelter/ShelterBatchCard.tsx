@@ -95,14 +95,14 @@ export function ShelterBatchCard({
 
   return (
     <article
-      className={`flex flex-col justify-between gap-4 rounded-xl border bg-white p-5 shadow-sm transition-shadow hover:shadow-md ${
+      className={`flex flex-col justify-between gap-4 rounded-xl border bg-white p-5 shadow-sm transition-all duration-150 hover:shadow-md ${
         status === 'CLAIMED'
-          ? 'border-sky-200 ring-1 ring-sky-100'
+          ? 'border-sky-200 ring-1 ring-sky-100 hover:border-sky-300'
           : critical
-            ? 'border-red-200'
+            ? 'border-red-200 hover:border-red-300'
             : urgent
-              ? 'border-amber-200'
-              : 'border-slate-200'
+              ? 'border-amber-200 hover:border-amber-300'
+              : 'border-slate-200 hover:border-slate-300'
       }`}
     >
       <div className="space-y-3.5">

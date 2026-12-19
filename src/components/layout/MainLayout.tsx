@@ -28,7 +28,7 @@ export function MainLayout({
   children,
 }: MainLayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-gradient-to-b from-emerald-50/50 via-slate-50 to-slate-50">
       <Header
         role={role}
         onRoleChange={onRoleChange}
