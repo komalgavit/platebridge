@@ -83,18 +83,18 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
   }
 
   return (
-    <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700">
             Quick-Post Surplus Batch
           </span>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-stone-900">
+          <h1 className="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
             List Hot Surplus Food
           </h1>
-          <p className="mt-1 text-sm text-stone-600">
-            Post surplus meals in seconds. Shelters nearby will see the batch
-            sorted by expiry urgency and receive your pickup address upon claim.
+          <p className="mt-1 text-sm text-slate-600">
+            Post surplus meals in seconds. Shelters nearby see batches ordered
+            by urgency and unlock your pickup address upon claim.
           </p>
         </div>
       </div>
@@ -102,14 +102,14 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
       {lastPosted && (
         <div
           role="status"
-          className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
+          className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-950"
         >
           <span>
             Posted <strong>{lastPosted.items}</strong> ({lastPosted.servingsCount}{' '}
             servings) from <strong>{lastPosted.donorName}</strong>.
           </span>
-          <span className="rounded-lg bg-white px-3 py-1 font-mono text-sm font-bold text-emerald-900 ring-1 ring-emerald-200">
-            Pickup PIN: {lastPosted.pickupPin}
+          <span className="rounded-lg border border-emerald-200 bg-white px-3 py-1 font-mono text-sm font-bold tracking-widest text-emerald-800 shadow-2xs">
+            PIN: {lastPosted.pickupPin}
           </span>
         </div>
       )}
@@ -117,7 +117,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
       {error && (
         <div
           role="alert"
-          className="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
+          className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
         >
           {error}
         </div>
@@ -128,7 +128,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
           <div>
             <label
               htmlFor="donorName"
-              className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase"
+              className="mb-1.5 block text-xs font-semibold tracking-wide text-slate-700 uppercase"
             >
               Restaurant Name
             </label>
@@ -138,14 +138,14 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
               value={donorName}
               onChange={(e) => setDonorName(e.target.value)}
               placeholder="e.g., McDonald's — 5th Ave"
-              className="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
             />
           </div>
 
           <div>
             <label
               htmlFor="address"
-              className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase"
+              className="mb-1.5 block text-xs font-semibold tracking-wide text-slate-700 uppercase"
             >
               Pickup Address
             </label>
@@ -155,7 +155,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="e.g., 420 Main St (Rear Service Door)"
-              className="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
             />
           </div>
         </div>
@@ -164,7 +164,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
           <div className="sm:col-span-2">
             <label
               htmlFor="items"
-              className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase"
+              className="mb-1.5 block text-xs font-semibold tracking-wide text-slate-700 uppercase"
             >
               Food Items
             </label>
@@ -174,14 +174,14 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
               value={items}
               onChange={(e) => setItems(e.target.value)}
               placeholder="e.g., Warm Breakfast Sandwiches, Muffins & Coffee Carafes"
-              className="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
             />
           </div>
 
           <div>
             <label
               htmlFor="servingsCount"
-              className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase"
+              className="mb-1.5 block text-xs font-semibold tracking-wide text-slate-700 uppercase"
             >
               Servings Count
             </label>
@@ -192,7 +192,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
               max={1000}
               value={servingsCount}
               onChange={(e) => setServingsCount(e.target.value)}
-              className="w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2.5 text-sm text-stone-900 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
             />
           </div>
         </div>
@@ -201,7 +201,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
           <div>
             <label
               htmlFor="expiryHours"
-              className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase"
+              className="mb-1.5 block text-xs font-semibold tracking-wide text-slate-700 uppercase"
             >
               Safe-to-Eat Expiry Window (Hours)
             </label>
@@ -214,7 +214,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
                 step={0.25}
                 value={expiryHours}
                 onChange={(e) => setExpiryHours(e.target.value)}
-                className="w-28 rounded-xl border border-stone-300 bg-stone-50/50 px-3.5 py-2 text-sm text-stone-900 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                className="w-28 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
               />
               <div className="flex flex-wrap gap-1.5">
                 {EXPIRY_PRESETS.map((preset) => {
@@ -226,8 +226,8 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
                       onClick={() => setExpiryHours(String(preset.hours))}
                       className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                         isActive
-                          ? 'border-amber-500 bg-amber-50 text-amber-900'
-                          : 'border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100'
+                          ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                          : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                       }`}
                     >
                       {preset.label}
@@ -239,7 +239,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
           </div>
 
           <div>
-            <span className="mb-1.5 block text-xs font-semibold tracking-wide text-stone-700 uppercase">
+            <span className="mb-1.5 block text-xs font-semibold tracking-wide text-slate-700 uppercase">
               Allergen Tags
             </span>
             <div className="flex flex-wrap gap-2">
@@ -253,8 +253,8 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
                     onClick={() => toggleAllergen(allergen)}
                     className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                       selected
-                        ? 'border-amber-500 bg-amber-100 text-amber-950'
-                        : 'border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100'
+                        ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                     }`}
                   >
                     {selected ? `✓ ${allergen}` : allergen}
@@ -265,7 +265,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
           </div>
         </div>
 
-        <div className="flex justify-end border-t border-stone-100 pt-4">
+        <div className="flex justify-end border-t border-slate-100 pt-4">
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Posting Batch...' : 'Post Surplus Batch'}
           </Button>

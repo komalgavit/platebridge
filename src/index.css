@@ -8,7 +8,6 @@
   }
 
   body {
-    background-color: #faf7f2;
-    @apply text-stone-900 antialiased selection:bg-amber-200/70 selection:text-stone-900;
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-950;
   }
 }

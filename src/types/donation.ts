@@ -32,6 +32,7 @@ export interface CreateBatchInput {
 export interface ImpactStats {
   totalMealsSaved: number
   activeBatchesCount: number
+  expiringSoonCount: number
   availableCount: number
   claimedCount: number
   estCo2PreventedKg: number

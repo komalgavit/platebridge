@@ -44,15 +44,15 @@ export function ShelterView({
 
   return (
     <div className="space-y-8">
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-stone-200 bg-white p-5 shadow-xs sm:px-6">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:px-6">
         <div>
-          <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900">
+          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700">
             Shelter Dispatch Board
           </span>
-          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-stone-900">
+          <h1 className="mt-1.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
             Rescue Available Winter Meals
           </h1>
-          <p className="mt-0.5 text-sm text-stone-600">
+          <p className="mt-0.5 text-sm text-slate-600">
             Available batches are ordered by shortest remaining safe-to-eat
             window first.
           </p>
@@ -61,7 +61,7 @@ export function ShelterView({
         <div className="w-full sm:w-72">
           <label
             htmlFor="shelterName"
-            className="mb-1 block text-xs font-semibold tracking-wide text-stone-600 uppercase"
+            className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase"
           >
             Receiving Shelter
           </label>
@@ -71,7 +71,7 @@ export function ShelterView({
             value={shelterName}
             onChange={(e) => setShelterName(e.target.value)}
             placeholder="Your shelter name"
-            className="w-full rounded-xl border border-stone-300 bg-stone-50/70 px-3.5 py-2 text-sm font-medium text-stone-900 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
           />
         </div>
       </section>
@@ -82,10 +82,10 @@ export function ShelterView({
           className="space-y-3"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-stone-900">
+            <h2 className="text-lg font-bold text-slate-900">
               Your Claimed Pickups ({claimedBatches.length})
             </h2>
-            <span className="text-xs font-medium text-sky-800">
+            <span className="text-xs font-medium text-sky-700">
               Enter the donor&apos;s 4-digit PIN upon arrival
             </span>
           </div>
@@ -108,16 +108,16 @@ export function ShelterView({
         className="space-y-3"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-stone-900">
+          <h2 className="text-lg font-bold text-slate-900">
             Available Surplus ({availableBatches.length})
           </h2>
-          <span className="text-xs font-medium text-stone-500">
+          <span className="text-xs font-medium text-slate-500">
             Sorted by soonest expiry
           </span>
         </div>
 
         {availableBatches.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white/70 p-8 text-center text-sm text-stone-500">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 shadow-sm">
             No unclaimed batches available right now. Switch to{' '}
             <strong>Restaurant Donor</strong> to post a new batch.
           </div>
@@ -138,7 +138,7 @@ export function ShelterView({
 
       {completedBatches.length > 0 && (
         <section aria-label="Completed pickups" className="space-y-3">
-          <h2 className="text-base font-bold text-stone-700">
+          <h2 className="text-base font-bold text-slate-700">
             Completed Handovers ({completedBatches.length})
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
