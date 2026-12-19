@@ -8,6 +8,12 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-950;
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(rgba(16, 185, 129, 0.14) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(100, 116, 139, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: 0 0, 11px 11px;
+    @apply text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-950;
   }
 }

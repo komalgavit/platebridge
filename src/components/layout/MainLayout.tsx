@@ -28,7 +28,16 @@ export function MainLayout({
   children,
 }: MainLayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-b from-emerald-50/50 via-slate-50 to-slate-50">
+    <div className="relative flex min-h-screen flex-col">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        <div className="absolute -top-28 -left-24 h-96 w-96 rounded-full bg-emerald-200/35 blur-3xl" />
+        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-sky-200/35 blur-3xl" />
+        <div className="absolute -bottom-28 left-1/3 h-80 w-[28rem] rounded-full bg-amber-200/25 blur-3xl" />
+      </div>
+
       <Header
         role={role}
         onRoleChange={onRoleChange}
@@ -38,11 +47,14 @@ export function MainLayout({
         onOpenAuthModal={onOpenAuthModal}
         onSignOut={onSignOut}
       />
-      <ImpactBar stats={stats} />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-6">
-        {children}
-      </main>
-      <Footer />
+
+      <div className="relative z-10 flex flex-1 flex-col">
+        <ImpactBar stats={stats} />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-6">
+          {children}
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }
