@@ -54,7 +54,7 @@ export function DonorBatchCard({ batch, now }: DonorBatchCardProps) {
 
   return (
     <article
-      className={`flex flex-col justify-between gap-4 rounded-xl border p-5 shadow-sm transition-all duration-150 hover:shadow-md ${cardSurfaceClass}`}
+      className={`flex flex-col justify-between gap-4 rounded-xl border p-5 shadow-md transition-all duration-150 hover:shadow-lg ${cardSurfaceClass}`}
     >
       <div className="space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">

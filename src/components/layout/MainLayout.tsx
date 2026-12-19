@@ -33,9 +33,9 @@ export function MainLayout({
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
-        <div className="absolute -top-28 -left-24 h-96 w-96 rounded-full bg-emerald-200/35 blur-3xl" />
-        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-sky-200/35 blur-3xl" />
-        <div className="absolute -bottom-28 left-1/3 h-80 w-[28rem] rounded-full bg-amber-200/25 blur-3xl" />
+        <div className="absolute -top-28 -left-24 h-96 w-96 rounded-full bg-emerald-300/35 blur-3xl" />
+        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-sky-300/35 blur-3xl" />
+        <div className="absolute -bottom-28 left-1/3 h-80 w-[28rem] rounded-full bg-amber-300/25 blur-3xl" />
       </div>
 
       <Header

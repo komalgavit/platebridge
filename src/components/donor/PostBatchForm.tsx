@@ -93,7 +93,7 @@ export function PostBatchForm({ onCreateBatch }: PostBatchFormProps) {
   }
 
   return (
-    <section className="rounded-xl border border-emerald-200 border-t-4 border-t-emerald-500 bg-emerald-50/30 p-6 shadow-sm sm:p-7">
+    <section className="rounded-xl border border-emerald-200 border-t-4 border-t-emerald-500 bg-emerald-50/30 p-6 shadow-md sm:p-7">
       <div className="mb-5 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
